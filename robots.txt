@@ -2,4 +2,16 @@ User-agent: *
 Allow: /
 Disallow: /favicon.ico
 
+# Allow ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# Allow user-requested page visits
+User-agent: ChatGPT-User
+Allow: /
+
+# Opt out of AI model training
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://infodata.my/sitemap.xml
