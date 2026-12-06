@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /favicon.ico
 
 # Allow ChatGPT Search
 User-agent: OAI-SearchBot
