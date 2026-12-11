@@ -2,15 +2,19 @@
 <html lang="en">
 
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2J9EYK73Q"></script>
+    <!-- Cookie Consent & Google Analytics (blocked until consent) -->
     <script>
+      window['ga-disable-G-K2J9EYK73Q'] = true;
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-K2J9EYK73Q');
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
     </script>
+    <script defer src="/cookie-consent.js"></script>
     <script>
       window.FontAwesomeConfig = {
         autoReplaceSvg: 'nest'
@@ -191,7 +195,7 @@
         <h1
           class="text-4xl md:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
           How We Protect Personal Data</h1>
-        <p class="text-sm text-blue-200/60 mt-6">Last updated: 6 December 2026
+        <p class="text-sm text-blue-200/60 mt-6">Last updated: 11 December 2026
         </p>
       </div>
     </header>
@@ -442,23 +446,43 @@
           <div id="s5">
             <h2 class="text-2xl font-bold text-brand-dark mb-4">5. Cookies
               &amp; Website Analytics</h2>
-            <p class="text-slate-500 leading-relaxed mb-4">Our website uses
-              <span class="font-semibold text-slate-600">Google Analytics
-                (gtag.js)</span>, a web analytics service provided by Google
-              LLC, to understand how visitors navigate our pages and improve
-              website content and performance. Google Analytics sets first-party
-              cookies (such as <code
-                class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">_ga</code>
-              and <code
-                class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">_ga_*</code>)
-              and collects usage metrics including pages visited, session
-              duration, approximate region, device type, browser information and
-              referring URLs.</p>
-            <p class="text-slate-500 leading-relaxed">We do not use cookies for
-              behavioural advertising or sell analytics data. You can manage or
-              block cookies through your browser settings at any time, or opt
-              out of Google Analytics across websites using the Google Analytics
-              Opt-out Browser Add-on.</p>
+            <p class="text-slate-500 leading-relaxed mb-4">We categorize cookies
+              and browser storage used on our website into two groups:</p>
+            <ul class="list-disc pl-5 space-y-2 text-slate-500 leading-relaxed mb-4">
+              <li><span class="font-semibold text-slate-600">Strictly Necessary
+                  &amp; Security Storage:</span> Essential for core site
+                navigation, form security, and remembering your cookie consent
+                choice in local storage. These remain active at all times.</li>
+              <li><span class="font-semibold text-slate-600">Analytics Cookies
+                  (Google Analytics):</span> Optional <span
+                  class="font-semibold text-slate-600">Google Analytics
+                  (gtag.js)</span> cookies provided by Google LLC (such as
+                <code
+                  class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">_ga</code>
+                and <code
+                  class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">_ga_*</code>)
+                that collect usage metrics including pages visited, session
+                duration, approximate region, device type, browser information,
+                and referring URLs.</li>
+            </ul>
+            <p class="text-slate-500 leading-relaxed mb-4">Google Analytics is
+              <span class="font-semibold text-slate-600">disabled and blocked by
+                default</span> until you explicitly opt in via our cookie banner
+              or Cookie Settings modal. We do not use cookies for behavioural
+              advertising or sell analytics data.</p>
+            <p class="text-slate-500 leading-relaxed mb-4">You can update or
+              withdraw your consent at any time using the button below, block
+              cookies through your browser settings, or opt out across websites
+              using the Google Analytics Opt-out Browser Add-on.</p>
+            <div
+              class="flex flex-wrap items-center gap-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <button type="button" data-cookie-settings
+                class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand-primary text-white text-sm font-semibold hover:bg-blue-700 transition-colors whitespace-nowrap">
+                Manage Cookie Preferences
+              </button>
+              <span data-cookie-status class="text-sm text-slate-600">Analytics
+                cookies blocked until you choose</span>
+            </div>
           </div>
           <div id="s6">
             <h2 class="text-2xl font-bold text-brand-dark mb-4">6. Disclosure
