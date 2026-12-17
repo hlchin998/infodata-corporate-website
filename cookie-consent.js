@@ -2,8 +2,8 @@
   'use strict';
 
   const GA_MEASUREMENT_ID = 'G-K2J9EYK73Q';
-  const STORAGE_KEY = 'infodata_cookie_consent_v1';
-  const CONSENT_VERSION = 1;
+  const STORAGE_KEY = 'infodata_cookie_consent_v3';
+  const CONSENT_VERSION = 3;
 
   let analyticsLoaded = false;
   let lastFocusedElement = null;
@@ -166,17 +166,27 @@
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       }
 
+      html.id-cc-locked,
+      body.id-cc-locked {
+        overflow: hidden !important;
+      }
+
       .id-cc-banner {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 9990;
+        width: 100%;
+        z-index: 2147483640;
+        min-height: 30vh;
+        min-height: 30dvh;
+        display: flex;
+        align-items: center;
         background: #ffffff;
-        border-top: 1px solid #e2e8f0;
-        box-shadow: 0 -10px 30px -12px rgba(10, 31, 68, 0.14);
+        border-top: 1px solid #cbd5e1;
+        box-shadow: 0 -12px 36px -8px rgba(10, 31, 68, 0.16);
         color: #0f172a;
-        padding: 12px 16px;
+        padding: 24px 20px;
         transition: transform 0.2s ease, opacity 0.2s ease;
       }
 
@@ -185,16 +195,32 @@
       }
 
       .id-cc-banner-inner {
+        width: 100%;
         max-width: 1280px;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 16px;
+      }
+
+      .id-cc-banner-text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .id-cc-banner-title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #0a1f44;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
       }
 
       .id-cc-banner-copy {
-        font-size: 13px;
-        line-height: 1.45;
+        font-size: 14.5px;
+        line-height: 1.6;
         color: #475569;
         margin: 0;
       }
@@ -202,6 +228,13 @@
       .id-cc-banner-copy strong {
         color: #0a1f44;
         font-weight: 700;
+      }
+
+      .id-cc-banner-subcopy {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #64748b;
+        margin: 0;
       }
 
       .id-cc-link {
@@ -219,7 +252,8 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        justify-content: flex-start;
+        gap: 12px;
         flex-shrink: 0;
       }
 
@@ -228,10 +262,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 36px;
-        padding: 7px 14px;
-        border-radius: 8px;
-        font-size: 13px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 14px;
         font-weight: 600;
         line-height: 1.2;
         white-space: nowrap;
@@ -261,19 +295,6 @@
         border-color: #94a3b8;
       }
 
-      .id-cc-btn-ghost {
-        background: transparent;
-        color: #334155;
-        border: 1px solid transparent;
-        padding-left: 10px;
-        padding-right: 10px;
-      }
-
-      .id-cc-btn-ghost:hover {
-        color: #0a1f44;
-        background: #f1f5f9;
-      }
-
       .id-cc-root button:focus-visible,
       .id-cc-root a:focus-visible {
         outline: 2px solid #0055ff;
@@ -283,8 +304,9 @@
       .id-cc-backdrop {
         position: fixed;
         inset: 0;
-        z-index: 9995;
-        background: rgba(10, 31, 68, 0.56);
+        z-index: 2147483645;
+        background: rgba(10, 31, 68, 0.72);
+        backdrop-filter: blur(4px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -297,13 +319,13 @@
 
       .id-cc-modal {
         width: 100%;
-        max-width: 560px;
+        max-width: 580px;
         max-height: calc(100vh - 32px);
         overflow-y: auto;
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 16px;
-        box-shadow: 0 24px 48px -12px rgba(10, 31, 68, 0.25);
+        box-shadow: 0 24px 48px -12px rgba(10, 31, 68, 0.28);
         color: #0f172a;
       }
 
@@ -312,13 +334,13 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 16px;
-        padding: 20px 24px 16px;
+        padding: 22px 24px 16px;
         border-bottom: 1px solid #f1f5f9;
       }
 
       .id-cc-modal-title {
         margin: 0;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 700;
         color: #0a1f44;
         line-height: 1.3;
@@ -326,7 +348,7 @@
 
       .id-cc-modal-subtitle {
         margin: 4px 0 0;
-        font-size: 13px;
+        font-size: 13.5px;
         line-height: 1.5;
         color: #64748b;
       }
@@ -336,8 +358,8 @@
         background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 8px;
-        width: 34px;
-        height: 34px;
+        width: 36px;
+        height: 36px;
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
@@ -451,28 +473,33 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: flex-end;
-        gap: 8px;
-        padding: 16px 24px 20px;
+        gap: 10px;
+        padding: 16px 24px 22px;
         border-top: 1px solid #f1f5f9;
         background: #ffffff;
       }
 
       @media (min-width: 768px) {
         .id-cc-banner {
-          padding: 16px 24px;
+          padding: 32px 48px;
         }
         .id-cc-banner-inner {
           flex-direction: row;
           align-items: center;
           justify-content: space-between;
-          gap: 24px;
+          gap: 40px;
+        }
+        .id-cc-banner-text {
+          max-width: 780px;
+        }
+        .id-cc-banner-title {
+          font-size: 22px;
         }
         .id-cc-banner-copy {
-          font-size: 13.5px;
+          font-size: 15px;
         }
-        .id-cc-btn {
-          min-height: 40px;
-          padding: 9px 16px;
+        .id-cc-actions {
+          justify-content: flex-end;
         }
       }
 
@@ -486,6 +513,32 @@
       }
     `;
     document.head.appendChild(style);
+  }
+
+  function syncScrollLock() {
+    const modalBackdrop = document.getElementById('id-cc-backdrop');
+    const isLocked = Boolean(modalBackdrop && !modalBackdrop.hidden);
+    document.documentElement.classList.toggle('id-cc-locked', isLocked);
+    if (document.body) {
+      document.body.classList.toggle('id-cc-locked', isLocked);
+    }
+  }
+
+  function trapTabWithin(container, event) {
+    if (event.key !== 'Tab') return;
+    const focusable = container.querySelectorAll(
+      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   function createUI() {
@@ -504,12 +557,17 @@
     banner.hidden = true;
     banner.innerHTML = `
       <div class="id-cc-banner-inner">
-        <p class="id-cc-banner-copy">
-          <strong>Cookie Preferences:</strong> We use strictly necessary cookies for site operation and optional analytics cookies (Google Analytics) only with your consent. Read our <a href="privacy.html#s5" class="id-cc-link">Privacy Policy</a>.
-        </p>
+        <div class="id-cc-banner-text">
+          <h2 id="id-cc-banner-title" class="id-cc-banner-title">We Value Your Privacy</h2>
+          <p id="id-cc-banner-desc" class="id-cc-banner-copy">
+            Info Data uses strictly necessary browser storage for core site security and saving your cookie preferences, alongside optional analytics cookies (<strong>Google Analytics</strong>) to measure site traffic and improve user experience.
+          </p>
+          <p class="id-cc-banner-subcopy">
+            Analytics cookies remain blocked until you choose. Select <strong>Accept All</strong> to enable analytics, or open <strong>Cookie Settings</strong> to manage categories or reject non-essential cookies. Read our <a href="privacy.html#s5" class="id-cc-link">Privacy Policy</a>.
+          </p>
+        </div>
         <div class="id-cc-actions">
-          <button type="button" class="id-cc-btn id-cc-btn-ghost" data-cc-action="open-settings">Cookie Settings</button>
-          <button type="button" class="id-cc-btn id-cc-btn-secondary" data-cc-action="reject">Reject Non-Essential</button>
+          <button type="button" class="id-cc-btn id-cc-btn-secondary" data-cc-action="open-settings">Cookie Settings</button>
           <button type="button" class="id-cc-btn id-cc-btn-primary" data-cc-action="accept">Accept All</button>
         </div>
       </div>
@@ -617,36 +675,28 @@
         closeModal();
         return;
       }
-      if (event.key !== 'Tab') return;
-      const focusable = backdrop.querySelectorAll(
-        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
+      const modalEl = document.getElementById('id-cc-modal');
+      if (modalEl) {
+        trapTabWithin(modalEl, event);
       }
     });
   }
 
   function showBanner() {
     createUI();
-    const banner = document.getElementById('id-cc-banner');
-    if (banner) {
-      banner.hidden = false;
+    const bannerEl = document.getElementById('id-cc-banner');
+    if (bannerEl) {
+      bannerEl.hidden = false;
     }
+    syncScrollLock();
   }
 
   function hideBanner() {
-    const banner = document.getElementById('id-cc-banner');
-    if (banner) {
-      banner.hidden = true;
+    const bannerEl = document.getElementById('id-cc-banner');
+    if (bannerEl) {
+      bannerEl.hidden = true;
     }
+    syncScrollLock();
   }
 
   function openSettings(triggerEl) {
@@ -667,9 +717,15 @@
       );
     }
 
+    const bannerEl = document.getElementById('id-cc-banner');
+    if (bannerEl) {
+      bannerEl.hidden = true;
+    }
+
     const backdrop = document.getElementById('id-cc-backdrop');
     if (backdrop) {
       backdrop.hidden = false;
+      syncScrollLock();
       const closeBtn = backdrop.querySelector('.id-cc-close');
       if (closeBtn) {
         closeBtn.focus();
@@ -682,7 +738,10 @@
     if (backdrop) {
       backdrop.hidden = true;
     }
-    if (lastFocusedElement && document.contains(lastFocusedElement)) {
+    syncScrollLock();
+    if (!readConsent()) {
+      showBanner();
+    } else if (lastFocusedElement && document.contains(lastFocusedElement)) {
       lastFocusedElement.focus();
     }
     lastFocusedElement = null;
@@ -692,7 +751,20 @@
     const record = writeConsent(analyticsEnabled);
     applyConsent(record);
     hideBanner();
-    closeModal();
+    const backdrop = document.getElementById('id-cc-backdrop');
+    if (backdrop) {
+      backdrop.hidden = true;
+    }
+    syncScrollLock();
+    const bannerEl = document.getElementById('id-cc-banner');
+    if (
+      lastFocusedElement &&
+      document.contains(lastFocusedElement) &&
+      (!bannerEl || !bannerEl.contains(lastFocusedElement))
+    ) {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
     return record;
   }
 

@@ -8,7 +8,16 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = 3000;
 
-app.use(express.static(__dirname, { extensions: ['html'] }));
+app.use(
+  express.static(__dirname, {
+    extensions: ['html'],
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html') || filePath.endsWith('.js')) {
+        res.setHeader('Cache-Control', 'no-store');
+      }
+    },
+  })
+);
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
